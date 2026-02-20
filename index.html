@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Codetique | Professional Portfolio</title>
+    <meta name="description" content="Professional portfolio showcasing design skills, project experience, and contact information. Specializing in logo designs, thumbnail designs, and website designs.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#7c3aed",
+                        accent: "#f59e0b",
+                        dark: "#1f2937",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .active-nav {
+            color: #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="font-inter bg-light text-dark min-h-screen">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">CT</span>
+                    </div>
+                    <h1 class="text-xl font-poppins font-bold">Codetique</h1>
+                </div>
+                
+                <ul id="nav-list" class="hidden md:flex space-x-8"></ul>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-dark">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+                <ul id="mobile-nav-list" class="space-y-3"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="py-16 md:py-24 bg-gradient-to-br from-white to-blue-50">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
+                        <h2 class="text-4xl md:text-5xl font-poppins font-bold mb-4">Creative Designer & Developer</h2>
+                        <p class="text-lg text-gray-600 mb-6">I create compelling visual identities through logo designs, engaging thumbnail designs, and functional website designs that drive results.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#projects" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition duration-300">View My Work</a>
+                            <a href="#contact" class="border border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-blue-50 transition duration-300">Get In Touch</a>
+                        </div>
+                    </div>
+                    <div class="md:w-2/5">
+                        <img src="https://picsum.photos/500/500?random=101" alt="Alex Morgan - Professional Designer" class="rounded-2xl shadow-xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-poppins font-bold mb-4">Skills & Expertise</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">A comprehensive skill set covering design principles, technical implementation, and creative problem-solving.</p>
+                </div>
+                
+                <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-poppins font-bold mb-4">Featured Projects</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Showcasing logo designs, thumbnail designs, and website designs that demonstrate creative excellence and technical proficiency.</p>
+                </div>
+                
+                <!-- Project Filter -->
+                <div class="flex justify-center mb-10">
+                    <div id="project-filter" class="inline-flex flex-wrap justify-center gap-2 bg-white p-2 rounded-lg shadow-sm"></div>
+                </div>
+                
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-poppins font-bold mb-4">Professional Experience</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">A track record of delivering exceptional design solutions across various industries and project types.</p>
+                </div>
+                
+                <div id="experience-timeline" class="max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gradient-to-br from-primary to-secondary text-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-poppins font-bold mb-4">Let's Work Together</h2>
+                    <p class="text-blue-100 max-w-2xl mx-auto">Have a project in mind? I'd love to hear about it. Get in touch to discuss how we can bring your vision to life.</p>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-accent">
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-accent">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-accent text-dark font-medium py-3 rounded-lg hover:bg-yellow-500 transition duration-300">Send Message</button>
+                    </form>
+                    
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="p-6 bg-white/10 rounded-xl">
+                            <i class="fas fa-envelope text-3xl mb-4 text-accent"></i>
+                            <h4 class="font-bold mb-2">Email</h4>
+                            <p class="text-blue-100">codetiqueofficial@gmail.com</p>
+                        </div>
+                        <div class="p-6 bg-white/10 rounded-xl">
+                            <i class="fas fa-phone text-3xl mb-4 text-accent"></i>
+                            <h4 class="font-bold mb-2">Phone</h4>
+                            <p class="text-blue-100">+92 318 2447 331</p>
+                        </div>
+                        <div class="p-6 bg-white/10 rounded-xl">
+                            <i class="fas fa-map-marker-alt text-3xl mb-4 text-accent"></i>
+                            <h4 class="font-bold mb-2">Location</h4>
+                            <p class="text-blue-100">Islamabad, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">CT</span>
+                        </div>
+                        <h3 class="text-xl font-poppins font-bold">Codetique</h3>
+                    </div>
+                    <p class="text-gray-400 max-w-md">Creating exceptional visual experiences through thoughtful design and technical excellence.</p>
+                </div>
+                
+                <div class="mb-8 md:mb-0">
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul id="footer-links" class="space-y-2"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Connect With Me</h4>
+                    <div id="social-links" class="flex space-x-4"></div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; <span id="current-year"></span> codetique . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Rendering -->
+    <script>
+        // Data Layer
+        const navigationItems = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Skills", "href": "#skills", "icon": "fas fa-code" },
+            { "label": "Projects", "href": "#projects", "icon": "fas fa-briefcase" },
+            { "label": "Experience", "href": "#experience", "icon": "fas fa-history" },
+            { "label": "Contact", "href": "#contact", "icon": "fas fa-envelope" }
+        ];
+
+        const skills = [
+            { "name": "Logo Design", "level": 95, "category": "design", "icon": "fas fa-pen-nib" },
+            { "name": "UI/UX Design", "level": 90, "category": "design", "icon": "fas fa-palette" },
+            { "name": "Thumbnail Design", "level": 88, "category": "design", "icon": "fas fa-image" },
+            { "name": "Web Development", "level": 85, "category": "development", "icon": "fas fa-laptop-code" },
+            { "name": "Brand Identity", "level": 92, "category": "design", "icon": "fas fa-trademark" },
+            { "name": "Responsive Design", "level": 94, "category": "development", "icon": "fas fa-mobile-alt" },
+            { "name": "Adobe Creative Suite", "level": 90, "category": "tools", "icon": "fas fa-desktop" },
+            { "name": "HTML/CSS/JS", "level": 93, "category": "development", "icon": "fas fa-code" }
+        ];
+
+        const projects = [
+            { 
+                "title": "NovaTech Logo", 
+                "description": "Modern tech company logo design with geometric elements", 
+                "image": "images/NovaTech-logo.png", 
+                "alt": "NovaTech logo design",
+                "category": "logo",
+                "tags": ["Logo Design", "Brand Identity"]
+            },
+            { 
+                "title": "EcoLife Thumbnails", 
+                "description": "Series of engaging YouTube thumbnail designs for sustainability channel", 
+                "image": "images/ECOlie thumbnail.jpeg", 
+                "alt": "EcoLife thumbnail designs",
+                "category": "thumbnail",
+                "tags": ["Thumbnail Design", "Social Media"]
+            },
+            { 
+                "title": "Bloom E-commerce Website", 
+                "description": "Complete e-commerce website design with custom illustrations", 
+                "image": "images/Bloom website design.png", 
+                "alt": "Bloom e-commerce website design",
+                "category": "website",
+                "tags": ["Website Design", "E-commerce"]
+            },
+            { 
+                "title": "Artisan Coffee Branding", 
+                "description": "Complete branding package including logo, packaging, and website", 
+                "image": "images/arstisa brand design.png", 
+                "alt": "Artisan coffee branding project",
+                "category": "logo",
+                "tags": ["Logo Design", "Branding", "Packaging"]
+            },
+            { 
+                "title": "Fitness App Thumbnails", 
+                "description": "Mobile app thumbnail designs for fitness application store", 
+                "image": "images/fitness app thumbnails.png", 
+                "alt": "Fitness app thumbnail designs",
+                "category": "thumbnail",
+                "tags": ["Thumbnail Design", "Mobile App"]
+            },
+            { 
+                "title": "Startup Logo Series", 
+                "description": "Collection of minimalist logos for tech startup clients", 
+                "image": "images/startup logos series.png", 
+                "alt": "Startup logo series",
+                "category": "logo",
+                "tags": ["Logo Design", "Minimalist"]
+            },
+            { 
+                "title": "Educational Platform UI", 
+                "description": "User interface design for online learning platform", 
+                "image": "images/educational platform ui.png", 
+                "alt": "Educational platform UI design",
+                "category": "website",
+                "tags": ["UI Design", "Web Application"]
+            },
+            { 
+                "title": "Gaming Channel Thumbnails", 
+                "description": "Dynamic thumbnail designs for gaming YouTube channel", 
+                "image": "images/gaming thumbnails.png", 
+                "alt": "Gaming channel thumbnail designs",
+                "category": "thumbnail",
+                "tags": ["Thumbnail Design", "Gaming", "YouTube"]
+            }
+        ];
+
+        const experience = [
+            { 
+                "year": "2022 - Present", 
+                "role": "Owner , desiner , developer and more", 
+                "company": "Codetique", 
+                "description": "Leading creative projects and managing all aspects of digital design and development."
+            },
+           
+        ];
+
+        const footerLinks = [
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Terms of Service", "href": "#terms" },
+            { "label": "Sitemap", "href": "#sitemap" }
+        ];
+
+        const socialLinks = [
+            { "platform": "LinkedIn", "icon": "fab fa-linkedin", "href": "https://www.linkedin.com/in/syed-wamiq-codetique-25959a3b1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", "color": "hover:text-blue-400" },
+            { "platform": "Instagram", "icon": "fab fa-instagram", "href": "https://www.instagram.com/codetique?igsh=MWJxaTM2d3AydHlkYw==", "color": "hover:text-purple-500" },
+            { "platform": "Facebook", "icon": "fab fa-facebook", "href": "https://www.facebook.com/share/1Ax5hy3eto/", "color": "hover:text-blue-600" }
+        ];
+
+        const projectFilters = [
+            { "label": "All Projects", "category": "all" },
+            { "label": "Logo Designs", "category": "logo" },
+            { "label": "Thumbnail Designs", "category": "thumbnail" },
+            { "label": "Website Designs", "category": "website" }
+        ];
+
+        // Reusable Render Functions
+        function renderNavItems(items) {
+            return items.map(item => 
+                "<li><a href=\"" + item.href + "\" class=\"text-gray-600 hover:text-primary transition duration-300 flex items-center gap-2\"><i class=\"" + item.icon + "\"></i>" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderSkills(items) {
+            return items.map(item => 
+                "<div class=\"bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition duration-300\">" +
+                "<div class=\"flex items-center justify-between mb-4\">" +
+                "<div class=\"flex items-center gap-3\">" +
+                "<div class=\"w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-primary\">" +
+                "<i class=\"" + item.icon + "\"></i>" +
+                "</div>" +
+                "<h3 class=\"font-medium\">" + item.name + "</h3>" +
+                "</div>" +
+                "<span class=\"text-primary font-bold\">" + item.level + "%</span>" +
+                "</div>" +
+                "<div class=\"w-full bg-gray-200 rounded-full h-2\">" +
+                "<div class=\"skill-bar bg-primary h-2 rounded-full\" style=\"width: " + item.level + "%\"></div>" +
+                "</div>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderProjects(items) {
+            return items.map(item => 
+                "<div class=\"project-card group relative overflow-hidden rounded-xl bg-white shadow-sm border border-gray-100 hover:shadow-lg transition duration-300 animate-slide-up\">" +
+                "<div class=\"relative h-48 overflow-hidden\">" +
+                "<img src=\"" + item.image + "\" alt=\"" + item.alt + "\" class=\"w-full h-full object-cover group-hover:scale-105 transition duration-500\" loading=\"lazy\">" +
+                "<div class=\"project-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 translate-y-4 transition duration-300 flex items-end\">" +
+                "<div class=\"p-4 text-white\">" +
+                "<div class=\"flex flex-wrap gap-2 mb-2\">" +
+                item.tags.map(tag => "<span class=\"text-xs bg-white/20 px-2 py-1 rounded\">" + tag + "</span>").join("") +
+                "</div>" +
+                "</div>" +
+                "</div>" +
+                "</div>" +
+                "<div class=\"p-6\">" +
+                "<h3 class=\"font-poppins font-bold text-lg mb-2\">" + item.title + "</h3>" +
+                "<p class=\"text-gray-600 text-sm\">" + item.description + "</p>" +
+                "</div>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderExperience(items) {
+            return items.map((item, index) => 
+                "<div class=\"relative pl-8 pb-8 " + (index < items.length - 1 ? "border-l border-gray-300" : "") + "\">" +
+                "<div class=\"absolute left-[-8px] top-0 w-4 h-4 bg-primary rounded-full\"></div>" +
+                "<div class=\"mb-2\">" +
+                "<span class=\"inline-block bg-blue-100 text-primary text-sm font-medium px-3 py-1 rounded-full mb-2\">" + item.year + "</span>" +
+                "<h3 class=\"font-poppins font-bold text-xl mb-1\">" + item.role + "</h3>" +
+                "<p class=\"text-gray-600 font-medium mb-2\">" + item.company + "</p>" +
+                "</div>" +
+                "<p class=\"text-gray-700\">" + item.description + "</p>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                "<li><a href=\"" + item.href + "\" class=\"text-gray-400 hover:text-white transition duration-300\">" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => 
+                "<a href=\"" + item.href + "\" target=\"_blank\" class=\"w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center " + item.color + " transition duration-300\">" +
+                "<i class=\"" + item.icon + "\"></i>" +
+                "</a>"
+            ).join("");
+        }
+
+        function renderProjectFilters(items) {
+            return items.map(item => 
+                "<button data-category=\"" + item.category + "\" class=\"project-filter-btn px-4 py-2 rounded-md text-sm font-medium transition duration-300 " + 
+                (item.category === "all" ? "bg-primary text-white" : "text-gray-600 hover:bg-gray-100") + "\">" + item.label + "</button>"
+            ).join("");
+        }
+
+        // DOM Initialization
+        document.addEventListener("DOMContentLoaded", function() {
+            // Set current year
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+            
+            // Render navigation
+            document.getElementById("nav-list").innerHTML = renderNavItems(navigationItems);
+            document.getElementById("mobile-nav-list").innerHTML = renderNavItems(navigationItems);
+            
+            // Render skills
+            document.getElementById("skills-container").innerHTML = renderSkills(skills);
+            
+            // Render projects
+            document.getElementById("projects-grid").innerHTML = renderProjects(projects);
+            
+            // Render project filters
+            document.getElementById("project-filter").innerHTML = renderProjectFilters(projectFilters);
+            
+            // Render experience
+            document.getElementById("experience-timeline").innerHTML = renderExperience(experience);
+            
+            // Render footer
+            document.getElementById("footer-links").innerHTML = renderFooterLinks(footerLinks);
+            document.getElementById("social-links").innerHTML = renderSocialLinks(socialLinks);
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            
+            mobileMenuBtn.addEventListener("click", function() {
+                mobileMenu.classList.toggle("hidden");
+                const icon = mobileMenuBtn.querySelector("i");
+                if (mobileMenu.classList.contains("hidden")) {
+                    icon.className = "fas fa-bars text-xl";
+                } else {
+                    icon.className = "fas fa-times text-xl";
+                }
+            });
+            
+            // Project filtering
+            const filterButtons = document.querySelectorAll(".project-filter-btn");
+            filterButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove("bg-primary", "text-white");
+                        btn.classList.add("text-gray-600", "hover:bg-gray-100");
+                    });
+                    this.classList.remove("text-gray-600", "hover:bg-gray-100");
+                    this.classList.add("bg-primary", "text-white");
+                    
+                    // Filter projects
+                    const category = this.getAttribute("data-category");
+                    let filteredProjects;
+                    
+                    if (category === "all") {
+                        filteredProjects = projects;
+                    } else {
+                        filteredProjects = projects.filter(project => project.category === category);
+                    }
+                    
+                    document.getElementById("projects-grid").innerHTML = renderProjects(filteredProjects);
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById("contact-form");
+            contactForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const name = formData.get("name");
+                const email = formData.get("email");
+                
+                // In a real application, you would send this data to a server
+                // For demo purposes, we'll just show an alert
+                alert("Thank you " + name + "! Your message has been sent. I'll get back to you at " + email + " as soon as possible.");
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Smooth scrolling for navigation links
+            document.addEventListener("click", function(event) {
+                const link = event.target.closest("a[href^='#']");
+                if (!link) return;
+                
+                const href = link.getAttribute("href");
+                if (href === "#") return;
+                
+                event.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains("hidden")) {
+                        mobileMenu.classList.add("hidden");
+                        mobileMenuBtn.querySelector("i").className = "fas fa-bars text-xl";
+                    }
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: "smooth"
+                    });
+                    
+                    // Update active nav (simple implementation)
+                    document.querySelectorAll("nav a[href^='#']").forEach(navLink => {
+                        navLink.classList.remove("active-nav");
+                    });
+                    link.classList.add("active-nav");
+                }
+            });
+            
+            // Animate skill bars on scroll
+            const observerOptions = {
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll(".skill-bar");
+                        skillBars.forEach(bar => {
+                            // Trigger animation by re-setting width
+                            const width = bar.style.width;
+                            bar.style.width = "0%";
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            const skillsSection = document.getElementById("skills");
+            if (skillsSection) {
+                observer.observe(skillsSection);
+            }
+        });
+    </script>
+</body>
+</html>
